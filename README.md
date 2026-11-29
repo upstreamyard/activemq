@@ -2,7 +2,9 @@
 
 # ActiveMQ Docker image (Apache ActiveMQ Classic 5.19, 6.2, 6.3)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running ActiveMQ in production? Email an engineer](https://img.shields.io/badge/Running_ActiveMQ_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=ActiveMQ%20image%3A%20&body=What%20we%20run%20ActiveMQ%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this image?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=ActiveMQ%20image%3A%20)**
 
 Production-ready, multi-arch (`amd64`, `arm64`) and signed **Apache ActiveMQ Docker image** for every supported ActiveMQ Classic release line: **5.19** (`javax.jms`), **6.2** and **6.3** (`jakarta.jms`). It is **secure by default**: no anonymous clients, no `admin/admin`, and it runs as non-root. **High availability** works without shared storage (JDBC master/slave on PostgreSQL, driver included), and **Prometheus metrics** are built in. The web console works out of the box in Docker and Kubernetes. Use it with Docker, Docker Compose, or Kubernetes via our **[ActiveMQ Helm chart](https://github.com/upstreamyard/helm-charts/tree/main/charts/activemq)**. It is also a drop-in alternative to the discontinued Bitnami ActiveMQ image and to the outdated `apache/activemq-classic` image.
 
@@ -174,6 +176,8 @@ Running the image yourself:
 
 The container works with `runAsNonRoot: true`, `readOnlyRootFilesystem: true` (plus an `emptyDir` at `/tmp`) and all capabilities dropped.
 
+> **Not sure about your values or manifests?** [Tell us about your setup](mailto:contact@upstreamyard.com?subject=ActiveMQ%20on%20Kubernetes%3A%20) and we'll share what we found while testing.
+
 ## Migrating to this image
 
 **From the official `apache/activemq-classic` image:**
@@ -259,5 +263,19 @@ docker buildx imagetools inspect upstreamyard/activemq:6.3 --format '{{ json .SB
 | Our packaging (Dockerfile, scripts, config) | Apache-2.0 | – | this repository |
 
 ## Support
+
+### Talk to the people who build this image
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=ActiveMQ%20image%3A%20&body=What%20we%20run%20ActiveMQ%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this image read and answer it.
+
+You can write to us about:
+
+- **setup:** configuration, connecting ActiveMQ to your other services, Kubernetes manifests;
+- **problems:** a failing upgrade, a container that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the image.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
 
 Issues with the image: [open an issue here](https://github.com/upstreamyard/activemq/issues). Questions about using ActiveMQ: [ActiveMQ's mailing lists](https://activemq.apache.org/contact).
